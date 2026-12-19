@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客户审阅 · 现场布置工作室</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css">
+<script defer src="/core.js"></script><link rel="stylesheet" href="/studio.css"><script defer src="/forms.js"></script><script defer src="/review.js"></script></head>
+<body class="guest"><header><div class="top"><div class="line"><span class="seal">境</span><span class="title">客户审阅</span><span id="tag" class="pill">正在载入</span></div><div class="row"><button id="exit" class="tiny ghost">退出审阅</button></div></div></header>
+<div class="shell"><main id="main">
+<div id="notice" class="light" role="status">正在读取设计师送审的提案…</div>
+<div id="reader" hidden>
+<div id="docbar" class="spread"><span id="digest"></span><button class="tiny ghost" id="jump">反馈与确认 ↓</button></div>
+<div class="reading"><section id="paper" class="box"><iframe id="doc" sandbox="allow-same-origin" title="本轮提案"></iframe></section>
+<section class="stack" id="answer"><section class="box stack" id="decision"></section><section class="box stack"><h2>沟通记录</h2><div id="thread"></div></section></section></div>
+</div></main></div><div id="toast" role="status" hidden></div></body></html>

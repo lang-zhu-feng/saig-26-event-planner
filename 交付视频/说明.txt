@@ -1,0 +1,29 @@
+第 26 题｜现场布置工作室｜操作实录.mp4
+设计师为春日阅读分享会导入平面、照片与价格表，校准场地，纠正占用通道的导视牌，加宽背景后核价锁版，刷新后找回 V001 并下载客户提案。
+
+剪辑定位（片内时间，约 63.47 秒，1280×720，15 fps，H.264 yuv420p，无音轨）
+00:00–00:14  输入活动简报，上传自绘平面和空场照，填写尺寸依据与授权来源。
+00:14–00:28  导入四项 CSV 单价，标定 18 × 10 米、50 px/m，圈定边界、入口、右侧禁摆区并标注照片四角。
+00:28–00:37  本地提取后生成 4 个点位。将 P03 横坐标改到 16 米，触发通道冲突，恢复有效位置。
+00:37–00:48  P01 背景从 4 米加宽到 5 米，面积从 10 增至 12.5 ㎡，按 90 元/㎡复算。切换空场与布置效果示意。
+00:48–00:55  核对清单与 1665 元总价，勾选核实，设计师直接锁定 V001。
+00:55–01:03  刷新工作台，进入审阅版本，打开已锁 V001，下载客户提案 HTML。约 00:56.5 可见版本和金额。
+
+代码与存储对应关系
+• 登录在片前，退出在片后。core.js 的 login、enter 调用 /api/login。base.py 校验并管理 SQLite 的 sessions 表，退出走 /api/logout。
+• intake.js 的 projectStart、bindPrices 与 app.js 的 loadSite 对应 server.py 的 api 分支 /api/rates 和 /api/site。validation.py 的 read_rates 校验 CSV，场地和初稿存入 sites、drafts。
+• app.js 的 setup、paint、review、go 经 /api/parse、/api/layout、/api/calibrate 调用 brief.py 的 parse、local 及 geometry.py 的 Room.layout 和标尺计算。
+• desk.js 的 recalc、queueDraft、flushDraft 调用 /api/check、/api/saveDraft。server.py 的 validate 结合 validation.py 的 collisions 和 geometry.py 的 Room.reason、Room.calc 检查冲突及核价，通过后写入 drafts。
+• app.js 的 go、bill 与 /api/preview、/api/check 对应。server.py 的 render 调用 visual.py 的 draw_plan、draw_photo 生成同版两图。
+• desk.js 的 commit 调用 /api/lock。review.py 的 submit、freeze 与 visual.py 的 archive 固化版本及成品，分别存入 versions、bundles，提交成功清除对应草稿。
+• app.js 的 go 和 desk.js 的 openVersion 经 /api/home、/api/get 回读列表与版本。app.js 的 bill 绑定下载按钮，经 /api/proposal 调用 review.py 的 download，摘要写入 downloads。
+
+本次实测
+Windows 本机 Edge 正式模式，独立端口 28226 和临时 store.sqlite。Playwright 连续采集 834 帧，按实际时间编码为 952 帧。刷新前后 4 个点位，背景 1125 元、签到台 280 元、两块导视牌共 260 元，总额由 1440 变为 1665 元。录制结束后用只读查询确认 1 个场地、1 个版本、1 条下载记录、0 条剩余草稿及会话。完整包 8 个文件，报价 CSV 逐行复算通过。客户 HTML 与归档文件逐字节一致，断网新窗口加载两图三表。
+FFmpeg 全片解码无错。Edge 实际跳转至第 55 秒并播放，核实尾段。详见 验证/操作实录核验-1797667887031.json 和 验证/实录播放核验-1797667887031.json。可复测脚本为 操作录屏.cjs、录屏核验.py。
+片中为设计师直接锁版，不含客户在线审稿、联网模型、Git 或发布画面。活动简报与平面尺寸为非敏感自拟资料，尺寸须现场复核。录屏指针和点击环跟随浏览器真实鼠标事件。
+
+素材署名
+空场照片为 Erik Drost 的 Cleveland Convention Center，2014-05-08，CC BY 2.0。缩放、重编码并叠加布置示意，详见 samples/来源.md。剪辑发布时请保留署名、来源、许可和改动说明。
+https://commons.wikimedia.org/wiki/File:Empty_convention_center.jpg
+https://creativecommons.org/licenses/by/2.0/
